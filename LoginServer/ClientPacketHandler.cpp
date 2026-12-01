@@ -15,12 +15,23 @@ bool Handle_CL_CREATE_ACCOUNT(PacketSessionRef& session, Protocol::CL_CREATE_ACC
     const string id = pkt.id();
     const string password = pkt.password();
 
-    if (id.size() == 0 || password.size() == 0)
+    auto reply = [&session](Protocol::Result result)
+        {
+            Protocol::LC_CREATE_ACCOUNT res;
+            res.set_result(result);
+            SendBufferRef sendBuffer = ClientPacketHandler::MakeSendBuffer(res);
+            session->Send(sendBuffer);
+        };
+
+    if (id.size() == 0 || id.size() > 100)
     {
-        Protocol::LC_CREATE_ACCOUNT res;
-        res.set_result(Protocol::CREATEACCOUNT_LENGTH);
-        SendBufferRef sendBuffer = ClientPacketHandler::MakeSendBuffer(res);
-        session->Send(sendBuffer);
+        reply(Protocol::CREATEACCOUNT_LENGTH);
+        return true;
+    }
+
+    if (password.size() == 0 || password.size() > 100)
+    {
+        reply(Protocol::CREATEACCOUNT_LENGTH);
         return true;
     }
 

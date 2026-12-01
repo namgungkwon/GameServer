@@ -129,6 +129,16 @@ void UObjectHandler::Handle(const Protocol::GC_MOVE& pkt)
 	}
 }
 
+void UObjectHandler::Handle(const Protocol::GC_MOVE_CORRECTION& pkt)
+{
+	Protocol::ObjectPosData data = pkt.posdata();
+	
+	if (SpawnedObjects.Find(data.objectid()) != nullptr)
+	{
+		SpawnedObjects[data.objectid()]->MoveCorrectionPkt(pkt.posdata());
+	}	
+}
+
 void UObjectHandler::Handle(const Protocol::GC_ATTACK& pkt)
 {
 	Protocol::ObjectPosData PosData = pkt.posdata();

@@ -56,7 +56,23 @@ void AMyPlayer::Tick(float DeltaTime)
 	movedelay -= DeltaTime;
 
 	if (abp_isDead == false)
+	{
 		MoveTick(DeltaTime);
+		
+		MovePacketTimer -= DeltaTime;
+		if (MovePacketTimer <= 0)
+		{
+			if (CurrentInput.IsNearlyZero())
+			{
+				MovePacketTimer = CONST_MOVEPKT_DELAY;
+			}
+			else
+			{
+				SendMovePkt();
+			}
+		}
+
+	}
 }
 
 void AMyPlayer::SetupPlayerInputComponent(class UInputComponent* PlayerInputComponent)
@@ -79,44 +95,15 @@ void AMyPlayer::MoveTick(float DeltaTime)
 {
 	if (movedelay > 0.f)
 		return;
-	
-	MovePacketTimer -= DeltaTime;
 
-	if (MovePacketTimer <= 0)
-	{
-		if (CurrentInput.IsNearlyZero())
-		{
-			MovePacketTimer = CONST_MOVEPKT_DELAY;
-		}
-		else
-		{
-			SendMovePkt();
-		}
-	}
-
-	
-	FVector CurrentLocation = GetActorLocation();
-	
-	FVector Diff = serverPos - CurrentLocation;
-	FVector temp = FVector(Diff.X, Diff.Y, 0.f);
-	float Distance = temp.Size();
-	
-	if (Distance > SnapThreshold)
-	{
-		SetActorLocation(serverPos, true);
-
-		return;
-	}
-
-	FVector InputDirection = FVector::ZeroVector;
-	
 	if (CurrentInput.IsNearlyZero())
 	{
 		return;
 	}
-	InputDirection = CurrentInput.GetSafeNormal();
+	
+	const FVector InputDirection = CurrentInput.GetSafeNormal();
 
-	// 2. 플레이어 Yaw 기준으로 입력 회전
+	// 플레이어 Yaw 기준으로 입력 회전
 	const FRotator YawRotation(0.f, GetActorRotation().Yaw, 0.f);
 
 	const FVector Forward = FRotationMatrix(YawRotation).GetUnitAxis(EAxis::X);
@@ -131,19 +118,9 @@ void AMyPlayer::MoveTick(float DeltaTime)
 	{
 		MoveDirection = MoveDirection.GetSafeNormal();
 	}
-	
-	FVector MoveVelocity = MoveDirection * moveSpeed;
 
-	FVector CorrectionVelocity = Diff * CorrectionStrength;
-	const float CorrectionSpeed = CorrectionVelocity.Size();
-	if (CorrectionSpeed > MaxCorrectionSpeed)
-	{
-		CorrectionVelocity = CorrectionVelocity.GetSafeNormal() * MaxCorrectionSpeed;
-	}
-
-	MoveVelocity += CorrectionVelocity;
-	
-	FVector NextLocation = CurrentLocation + FVector(MoveVelocity.X * DeltaTime, MoveVelocity.Y * DeltaTime, 0.f);
+	const FVector MoveVelocity = MoveDirection * moveSpeed;
+	const FVector NextLocation = GetActorLocation() + FVector(MoveVelocity.X * DeltaTime, MoveVelocity.Y * DeltaTime, 0.f);
 
 	SetActorLocation(NextLocation, true);
 }
@@ -163,6 +140,18 @@ void AMyPlayer::SpawnPkt(const Protocol::ObjectData& Pkt)
 void AMyPlayer::RevivePktReceived(const Protocol::GC_REVIVE& pkt)
 {
 	Super::RevivePktReceived(pkt);
+}
+
+void AMyPlayer::MoveCorrectionPkt(const Protocol::ObjectPosData& Pkt)
+{
+	Super::MoveCorrectionPkt(Pkt);
+
+	// 보정된 위치를 바로 보고해서 서버가 이동 검증을 이어가게 한다.
+	// (이 보고가 올 때까지 서버는 보정 전에 보낸 옛 보고를 모두 버린다)
+	if (abp_isDead == false)
+	{
+		SendMovePkt();
+	}
 }
 
 void AMyPlayer::RewardPktReceived(const Protocol::GC_REWARD& pkt)

@@ -136,6 +136,8 @@ EntityRef Zone::FindEntity(uint64 objectId)
 
 	if (_monsters.find(objectId) != _monsters.end())
 		return _monsters[objectId];
+
+	return nullptr;
 }
 
 void Zone::GetAdjacentZoneInfo(OUT HashMap<GameScene*, Vector<ZoneRef>>& info)
@@ -147,9 +149,9 @@ void Zone::GetAdjacentZoneInfo(OUT HashMap<GameScene*, Vector<ZoneRef>>& info)
 		info[zone->GetScene().get()].push_back(zone);
 }
 
-void Zone::BufferSend(SendBufferRef sendBuffer, PlayerRef player)
+void Zone::BufferSend(SendBufferRef sendBuffer, const PlayerRef& player)
 {
-	_sender->DoAsync([target = std::move(player), sendBuffer = std::move(sendBuffer)]() {
+	_sender->DoAsync([target = player, sendBuffer = std::move(sendBuffer)]() {
 			target->Send(sendBuffer);
 		});
 }

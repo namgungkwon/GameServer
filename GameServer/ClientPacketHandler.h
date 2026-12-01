@@ -47,6 +47,7 @@ public:
 	static SendBufferRef MakeSendBuffer(Protocol::GC_DESPAWN& pkt) { return MakeSendBuffer(pkt, PKT_GC_DESPAWN); }
 	static SendBufferRef MakeSendBuffer(Protocol::GC_REVIVE& pkt) { return MakeSendBuffer(pkt, PKT_GC_REVIVE); }
 	static SendBufferRef MakeSendBuffer(Protocol::GC_MOVE& pkt) { return MakeSendBuffer(pkt, PKT_GC_MOVE); }
+	static SendBufferRef MakeSendBuffer(Protocol::GC_MOVE_CORRECTION& pkt) { return MakeSendBuffer(pkt, PKT_GC_MOVE_CORRECTION); }
 	static SendBufferRef MakeSendBuffer(Protocol::GC_ATTACK& pkt) { return MakeSendBuffer(pkt, PKT_GC_ATTACK); }
 	static SendBufferRef MakeSendBuffer(Protocol::GC_DAMAGE& pkt) { return MakeSendBuffer(pkt, PKT_GC_DAMAGE); }
 	static SendBufferRef MakeSendBuffer(Protocol::GC_REWARD& pkt) { return MakeSendBuffer(pkt, PKT_GC_REWARD); }

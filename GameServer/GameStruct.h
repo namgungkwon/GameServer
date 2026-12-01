@@ -18,8 +18,13 @@ struct Vector3
     float           LengthSq() const { return x * x + y * y + z * z; }
     float           Length() const { return ::sqrt(LengthSq()); }
 
+    float           Length2DSq() const { return x * x + y * y; }
+    float           Length2D() const { return ::sqrt(Length2DSq()); }
+
     float           DistanceSq(const Vector3& rhs) const { return (*this - rhs).LengthSq(); }
     float           Distance(const Vector3& ths)   const { return (*this - ths).Length(); }
+    float           Distance2DSq(const Vector3& rhs) const { return (*this - rhs).Length2DSq(); }
+    float           Distance2D(const Vector3& rhs) const { return (*this - rhs).Length2D(); }
 
     bool            IsZero() const { return LengthSq() < 1e-12f; }
 

@@ -19,12 +19,12 @@ bool DBManager::Init(const DBConfig& config)
 	
 	if (config.trustedConnection)
 	{
-		connStr += L"Trusted_Conntection=Yes;";
+		connStr += L"Trusted_Connection=Yes;";
 	}
 	else
 	{
 		connStr += L"UID="; connStr += config.user; connStr += L";";
-		connStr += L"PID="; connStr += config.password; connStr += L";";
+		connStr += L"PWD="; connStr += config.password; connStr += L";";
 	}
 
 	if (GDBConnectionPool->Connect(config.threads, connStr.c_str()) == false)
@@ -49,6 +49,12 @@ void DBManager::DoAsync(Job&& job)
 
 Protocol::Result DBManager::CreateCharacter(uint64 accountDBId, const string& name, int32 templateId)
 {
+	if (name.size() == 0)
+	{
+		return Protocol::CREATEACCOUNT_LENGTH;
+	}
+
+
 	DBConn dbConn;
 	DBTransactionGuard guard(dbConn.conn);
 
@@ -56,6 +62,26 @@ Protocol::Result DBManager::CreateCharacter(uint64 accountDBId, const string& na
 	wstring wName = Utils::ToWString(name);
 	::wcsncpy_s(newId, wName.c_str(), wName.size());
 
+	// 이름 중복 확인
+	{
+		int32 count = 0;
+
+		DBBind<1, 1> bind(*dbConn.conn,
+			L"SELECT COUNT(*) "
+			L"FROM Players "
+			L"WHERE name = ?;");
+
+		bind.BindParam(0, wName.c_str());
+		bind.BindCol(0, count);
+
+		if (Execute([&] { return bind.Execute(); }) == false || bind.Fetch() == false)
+			return Protocol::DB_ERROR;
+
+		if (count > 0)
+			return Protocol::CREATECHARACTER_DUPLICATION;
+	}
+
+	// 플레이어 추가
 	uint64 oPlayerId;
 	{
 		DBBind<3, 0> bind(*dbConn.conn,
@@ -68,7 +94,7 @@ Protocol::Result DBManager::CreateCharacter(uint64 accountDBId, const string& na
 
 		if (Execute([&] { return bind.Execute(); }) == false)
 		{
-			return Protocol::CREATEACCOUNT_DUPLICATION;
+			return Protocol::DB_ERROR;
 		}
 	}
 

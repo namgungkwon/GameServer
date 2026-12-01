@@ -21,6 +21,7 @@
 ///////////////////////////////////////////////////////
 //	<	AttackRequest	>
 ///////////////////////////////////////////////////////
+#pragma optimize("", off)
 void AttackRequest::Execute(const GameSceneRef& scene, uint64 currentTick)
 {
 	if (attacker->GetState() == EntityState::Dead)
@@ -51,13 +52,14 @@ void AttackRequest::Execute(const GameSceneRef& scene, uint64 currentTick)
 	uint64 lastProcessedTick = aMovement->GetLastMoveProcessedClientTick();
 
 	uint64 unprocessMs = (lastProcessedTick < clientTick) ? clientTick - lastProcessedTick : 0;
+	unprocessMs = UtilMath::Min(unprocessMs, Config::Validation::ATTACK_MAX_UNPROCESSED_MS);
 
 	const float allowDistance =
 		aMovement->GetMoveSpeed() * (static_cast<float>(unprocessMs) * 0.001f) + Config::Validation::ATTACK_TOLERANCE_LENGTH;
 	const float allowDistanceSq = allowDistance * allowDistance;
 
 	float posDiffSq = serverPos.DistanceSq(clientPos);
-	if (posDiffSq > allowDistanceSq)
+	if (posDiffSq > allowDistanceSq * Config::Validation::ATTACK_TOLERANCE_MULT)
 	{
 		// 이상패킷
 		LOG_WARN(L"[SuspiciousPacket] possDiff is to far -> distance: " + std::to_wstring(sqrt(posDiffSq)) + L" AllowDistance: " + std::to_wstring(allowDistance));
@@ -101,7 +103,7 @@ void AttackRequest::Execute(const GameSceneRef& scene, uint64 currentTick)
 
 	skillInstance->Execute(targets);
 }
-
+#pragma optimize("", on)
 ///////////////////////////////////////////////////////
 //	<	ReviveRequest	>
 ///////////////////////////////////////////////////////
@@ -137,6 +139,7 @@ void ReviveRequest::Execute(const GameSceneRef& scene, uint64 currentTick)
 		break;
 	}
 
+	target->Respawn(respawnLocation);
 	{
 		Protocol::GC_REVIVE res;
 		target->MakePkt(*res.mutable_posdata());
@@ -145,7 +148,6 @@ void ReviveRequest::Execute(const GameSceneRef& scene, uint64 currentTick)
 		targetScene->BroadCastAdjacentZone(targetZone, sendBuffer);
 	}
 
-	target->Respawn(respawnLocation);
 	targetZone->GetMovingEntity().push_back(std::move(target));
 }
 

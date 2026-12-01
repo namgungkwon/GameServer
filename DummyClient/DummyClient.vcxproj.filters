@@ -43,6 +43,7 @@
     <ClInclude Include="LoginServerSession.h" />
     <ClInclude Include="GameServerSession.h" />
     <ClInclude Include="DummyManager.h" />
+    <ClInclude Include="GridMap.h" />
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="Packet.cpp">
@@ -73,6 +74,7 @@
       <Filter>Packet</Filter>
     </ClCompile>
     <ClCompile Include="DummyManager.cpp" />
+    <ClCompile Include="GridMap.cpp" />
   </ItemGroup>
   <ItemGroup>
     <None Include="..\Common\Protobuf\Struct.proto">

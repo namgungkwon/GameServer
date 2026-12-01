@@ -31,38 +31,6 @@ bool GridMap::Init(const char* path)
     }
 
     return true;
-    Vector<string> lines = SplitLine(string(gridData.begin(), gridData.end()));
-
-    Vector<string> tokens = SplitToken(lines[0]);
-
-    if (tokens.size() != 3)
-        return false;
-
-    _xSize = stoi(tokens[0].c_str());
-    _ySize = stoi(tokens[1].c_str());
-    _cellWidth = stoi(tokens[2].c_str());
-    _origin = Vector3();
-
-	_cells.resize(_xSize * _ySize);
-
-	if (lines.size() < _ySize + 1)
-		return false;
-
-	bool success = true;
-	for (size_t j = 0; j < _ySize; ++j)
-	{
-		Vector<string> cell = SplitToken(lines[j + 1]);
-		if (cell.size() < _xSize)
-		{
-			return false;
-		}
-
-		for (size_t cellIdx = 0; cellIdx < cell.size(); ++cellIdx)
-		{
-			_cells[j * _xSize + cellIdx] = stoi(cell[cellIdx]);
-		}
-	}
-	return true;
 }
 
 bool GridMap::FindPath(const Vector3& from, const Vector3& to, Vector<Vector3>& outPath)

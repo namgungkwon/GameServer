@@ -534,3 +534,5 @@ FodyWeavers.xsd
 # Official VS Code C# Dev Kit Extension exclusion
 #*.lscache
 >>>>>>> 8bfd431874a76915b25202807dee7c9a67c30ae0
+
+!/Libraries/Include/absl/log/

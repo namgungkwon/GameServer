@@ -23,6 +23,7 @@ protected:
 public:
 	virtual void SpawnPkt(const Protocol::ObjectData& Pkt);
 	virtual void MovePkt(const Protocol::ObjectPosData& Pkt);
+	virtual void MoveCorrectionPkt(const Protocol::ObjectPosData& Pkt);
 	virtual void SkillPkt(uint64 skillId) {};
 	virtual void DespawnPkt() { Despawn();};
 	virtual void RevivePktReceived(const Protocol::GC_REVIVE& pkt);

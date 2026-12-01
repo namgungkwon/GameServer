@@ -173,6 +173,7 @@
     <ClInclude Include="GameServerPacketHandler.h" />
     <ClInclude Include="GameLibraries.h" />
     <ClInclude Include="GameServerSession.h" />
+    <ClInclude Include="GridMap.h" />
     <ClInclude Include="LoginServerPacketHandler.h" />
     <ClInclude Include="LoginServerSession.h" />
     <ClInclude Include="Packet.h" />
@@ -189,6 +190,7 @@
     </ClCompile>
     <ClCompile Include="GameServerPacketHandler.cpp" />
     <ClCompile Include="GameServerSession.cpp" />
+    <ClCompile Include="GridMap.cpp" />
     <ClCompile Include="LoginServerPacketHandler.cpp" />
     <ClCompile Include="LoginServerSession.cpp" />
     <ClCompile Include="main.cpp" />

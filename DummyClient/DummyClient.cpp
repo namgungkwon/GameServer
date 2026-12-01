@@ -69,24 +69,24 @@ bool DummyClient::ConnectGameServer()
 	return false;
 }
 
+#pragma optimize("", off)
 void DummyClient::DisconnectLoginServer()
 {
-	if (_loginServerSession)
+	if (_loginServerSession == nullptr)
 		return; 
 
 	_loginServerSession->Disconnect();
 
-	_loginServerSession = nullptr;
 }
+#pragma optimize("", on)
 
 void DummyClient::DisconnectGameServer()
 {
-	if (_gameServerSession)
+	if (_gameServerSession == nullptr)
 		return;
 
 	_gameServerSession->Disconnect();
 
-	_gameServerSession = nullptr;
 }
 
 void DummyClient::Process()
@@ -115,9 +115,7 @@ void DummyClient::Login()
 		pkt.set_password(password.c_str());
 		SendBufferRef sendBuffer = LoginServerPacketHandler::MakeSendBuffer(pkt);
 		_loginServerSession->Send(sendBuffer);
-		//LOG_INFO(L"Send LoginPkt");
 	}
-	// 이후 처리는 LoginServerPacketHandler에서 진행
 }
 
 void DummyClient::CreateAccount()
@@ -130,7 +128,6 @@ void DummyClient::CreateAccount()
 	pkt.set_password(password.c_str());
 	SendBufferRef sendBuffer = LoginServerPacketHandler::MakeSendBuffer(pkt);
 	_loginServerSession->Send(sendBuffer);
-	//LOG_INFO(L"Send CreateAccountPkt");
 }
 
 void DummyClient::RequestEnterGameServer(string token)
@@ -145,7 +142,6 @@ void DummyClient::RequestEnterGameServer(string token)
 		pkt.set_token(this->token);
 		SendBufferRef sendBuffer = GameServerPacketHandler::MakeSendBuffer(pkt);
 		_gameServerSession->Send(sendBuffer);
-		//LOG_INFO(L"Send RequestEnterGameServerPkt");
 	}
 }
 
@@ -166,17 +162,15 @@ void DummyClient::RequestEnterGame(uint64 playerId)
 	if (ConnectGameServer() == false)
 		return;
 
-	this->playerId = playerId;
-
 	Protocol::CG_ENTER_GAME pkt;
 	pkt.set_playerid(playerId);
 	SendBufferRef sendBuffer = GameServerPacketHandler::MakeSendBuffer(pkt);
 	_gameServerSession->Send(sendBuffer);
-	//LOG_INFO(L"Send RequestEnterGamePkt");
 }
 
 void DummyClient::EnterGame()
 {
+	playerId = summaryData.objectid();
 	currentTick = GetTickCount64();
 	nextMoveTick = currentTick + MOVE_TIME;
 	nextDirChange = currentTick + GetRandom(MOVE_DIRECTION_CHANGE_MIN, MOVE_DIRECTION_CHANGE_MAX);
@@ -184,12 +178,42 @@ void DummyClient::EnterGame()
 	nextChatTick = currentTick + GetRandom(CHAT_TIME_MIN, CHAT_TIME_MAX);
 	nextWorldChatTick = currentTick + CHAT_WORLD_TIME;
 
-	//LOG_INFO(L"EnterGame");
 	_isReady = true;
 }
 
 void DummyClient::RequestMove()
 {
+	// 서버가 이동을 거부했으면 서버 위치로 이동하고, 그 위치를 바로 보고한다. (서버가 ack로 사용)
+	{
+		std::lock_guard<std::mutex> guard(_correctionLock);
+		if (_hasCorrection)
+		{
+			_hasCorrection = false;
+			*posData.mutable_location() = _correction.location();
+			posData.set_yaw(_correction.yaw());
+			nextMoveTick = currentTick + MOVE_TIME;
+
+			SendMove();
+			return;
+		}
+	}
+
+	if (currentTick < moveDelay)
+		return;
+
+	// 값 계산
+	Protocol::Vector3 normal = dir;
+	if (std::abs(normal.x()) > 0.1f && std::abs(normal.y()) > 0.f)
+	{
+		normal.set_x(normal.x() * 0.707f);
+		normal.set_y(normal.y() * 0.707f);
+	}
+	Protocol::Vector3 location = posData.location();
+	location.set_x(std::clamp(location.x() + normal.x() * 300.f * deltaTick * 0.001f, 0.f, 99999.f));
+	location.set_y(std::clamp(location.y() + normal.y() * 300.f * deltaTick * 0.001f, 0.f, 99999.f));
+
+	*posData.mutable_location() = location;
+
 	bool shouldSendMovePkt = false;
 	// 방향 전환
 	if (nextDirChange < currentTick)
@@ -207,35 +231,34 @@ void DummyClient::RequestMove()
 		shouldSendMovePkt = true;
 	}
 
-	// 값 계산
-	Protocol::Vector3 normal = dir;
-	if (std::abs(normal.x()) > 0.1f && std::abs(normal.y()) > 0.f)
-	{
-		normal.set_x(normal.x() * 0.707f);
-		normal.set_y(normal.y() * 0.707f);
-	}
-	Protocol::Vector3 location = posData.location();
-	location.set_x(std::clamp(location.x() + normal.x() * 300.f * deltaTick * 0.001f, 0.f, 100000.f));
-	location.set_y(std::clamp(location.y() + normal.y() * 300.f * deltaTick * 0.001f, 0.f, 100000.f));
-
-	*posData.mutable_location() = location;
-
-
 	// 이동 패킷 송신
-	bool check = shouldSendMovePkt || (_isMove && currentTick < nextMoveTick);
+	bool check = shouldSendMovePkt || (_isMove && nextMoveTick < currentTick);
 	if (check == false)
 		return;
 
 	nextMoveTick = currentTick + MOVE_TIME;
 
+	SendMove();
+}
+
+void DummyClient::SendMove()
+{
 	Protocol::CG_MOVE pkt;
 	Protocol::ObjectMoveData* move = pkt.mutable_movedata();
 	move->set_objectid(playerId);
 	*move->mutable_location() = posData.location();
 	*move->mutable_velocity() = dir;
 	move->set_yaw(GetYaw(dir.x(), dir.y(), move->yaw()));
+	pkt.set_clienttick(currentTick);
 	SendBufferRef sendBuffer = GameServerPacketHandler::MakeSendBuffer(pkt);
 	_gameServerSession->Send(sendBuffer);
+}
+
+void DummyClient::ApplyCorrection(const Protocol::ObjectPosData& pos)
+{
+	std::lock_guard<std::mutex> guard(_correctionLock);
+	_correction = pos;
+	_hasCorrection = true;
 }
 
 void DummyClient::RequestAttack()
@@ -244,10 +267,12 @@ void DummyClient::RequestAttack()
 		return;
 
 	nextAttackTick = currentTick + GetRandom(ATTACK_TIME_MIN, ATTACK_TIME_MAX);
+	moveDelay = currentTick + MOVE_DELAY;
 
 	Protocol::CG_ATTACK pkt;
 	*pkt.mutable_posdata() = posData;
 	pkt.set_skillid(0);
+	pkt.set_clienttick(currentTick);
 	SendBufferRef sendBuffer = GameServerPacketHandler::MakeSendBuffer(pkt);
 	_gameServerSession->Send(sendBuffer);
 }

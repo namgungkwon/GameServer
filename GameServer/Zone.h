@@ -36,11 +36,11 @@ public:
 	void								AddPendingMove(EntityRef entity)	{ _pendingMoves.push_back(std::move(entity)); }
 
 public:
-	void								BufferSend(SendBufferRef sendBuffer, PlayerRef player);
+	void								BufferSend(SendBufferRef sendBuffer, const PlayerRef& player);
 	void								BufferBroadCast(SendBufferRef sendBuffer, uint64 expectId = -1);
 
 	template<typename T>
-	void PacketSend(T& pkt, PlayerRef& player)
+	void PacketSend(T& pkt, const PlayerRef& player)
 	{
 		SendBufferRef sendBuffer = ClientPacketHandler::MakeSendBuffer(pkt);
 		BufferSend(sendBuffer, player);
@@ -50,7 +50,7 @@ public:
 	void PacketBroadCast(T& pkt, uint64 expectId = -1)
 	{
 		SendBufferRef sendBuffer = ClientPacketHandler::MakeSendBuffer(pkt);
-		BufferBroadCast(sendBuffer);
+		BufferBroadCast(sendBuffer, expectId);
 	}
 
 private:

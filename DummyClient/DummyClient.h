@@ -10,6 +10,7 @@ enum
 
 	ATTACK_TIME_MIN = 3000,
 	ATTACK_TIME_MAX = 50000,
+	MOVE_DELAY = 500,
 
 	CHAT_TIME_MIN = 10000,
 	CHAT_TIME_MAX = 20000,
@@ -34,6 +35,8 @@ public:
 	bool ConnectGameServer();
 	void DisconnectLoginServer();
 	void DisconnectGameServer();
+	void ReleaseLoginserver() { _loginServerSession = nullptr; }
+	void ReleaseGameServer() { _gameServerSession = nullptr; }
 
 public:
 	void Process();
@@ -50,6 +53,8 @@ public:
 	void EnterGame();
 
 	void RequestMove();
+	void SendMove();
+	void ApplyCorrection(const Protocol::ObjectPosData& pos);
 	void RequestAttack();
 	void RequestChat();
 	void RequestWorldChat();
@@ -71,11 +76,19 @@ private:
 	bool _isMove = false;
 	uint64 nextMoveTick = 0;
 	uint64 nextAttackTick = 0;
+	uint64 moveDelay = 0;
 	uint64 nextChatTick = 0;
 	uint64 nextWorldChatTick = 0;
 	uint64 nextDirChange = 0;
 	uint64 currentTick = 0;
 	uint64 deltaTick = 0;
+	float _yaw = 0.f;
+
+private:
+	// 서버 보정 요청: 네트워크 스레드에서 쓰고 시뮬레이터 스레드(Process)에서 적용한다.
+	std::mutex _correctionLock;
+	bool _hasCorrection = false;
+	Protocol::ObjectPosData _correction;
 
 public:
 	// login

@@ -57,6 +57,12 @@ void AGameObject::MovePkt(const Protocol::ObjectPosData& Pkt)
 	serverPos = FVector(Pkt.location().x(), Pkt.location().y(), Pkt.location().z());
 }
 
+void AGameObject::MoveCorrectionPkt(const Protocol::ObjectPosData& Pkt)
+{
+	serverPos = FVector(Pkt.location().x(), Pkt.location().y(), Pkt.location().z());
+	SetActorLocation(serverPos);
+}
+
 void AGameObject::RevivePktReceived(const Protocol::GC_REVIVE& pkt)
 {
 	abp_isDead = false;

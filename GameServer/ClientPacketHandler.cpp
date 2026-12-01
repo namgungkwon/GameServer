@@ -69,12 +69,17 @@ bool Handle_CG_CREATE_CHARACTER(PacketSessionRef& session, Protocol::CG_CREATE_C
     const int32 templateId = pkt.templateid();
 
 
+    auto reply = [&gameSession](Protocol::Result result)
+        {
+            Protocol::GC_CREATE_CHARACTER res;
+            res.set_result(result);
+            SendBufferRef sendBuffer = ClientPacketHandler::MakeSendBuffer(res);
+            gameSession->Send(sendBuffer);
+        };
+
     if (name.size() == 0)
     {
-        Protocol::GC_CREATE_CHARACTER res;
-        res.set_result(Protocol::CREATEACCOUNT_LENGTH);
-        SendBufferRef sendBuffer = ClientPacketHandler::MakeSendBuffer(res);
-        gameSession->Send(sendBuffer);
+        reply(Protocol::CREATEACCOUNT_LENGTH);
         return true;
     }
 

@@ -118,6 +118,13 @@ bool Handle_GC_REVIVE(PacketSessionRef& session, Protocol::GC_REVIVE& pkt)
 
 bool Handle_GC_MOVE(PacketSessionRef& session, Protocol::GC_MOVE& pkt)
 {
+	// 처리 X
+
+	return true;
+}
+
+bool Handle_GC_MOVE_CORRECTION(PacketSessionRef& session, Protocol::GC_MOVE_CORRECTION& pkt)
+{
 	GameServerSessionRef gameSession = static_pointer_cast<GameServerSession>(session);
 	if (gameSession == nullptr)
 		return true;
@@ -126,13 +133,10 @@ bool Handle_GC_MOVE(PacketSessionRef& session, Protocol::GC_MOVE& pkt)
 	if (dummy == nullptr)
 		return true;
 
-	for (auto& item : pkt.movedata())
-	{
-		if (item.objectid() != dummy->playerId)
-			continue;
+	const Protocol::ObjectPosData& posData = pkt.posdata();
 
-		//dummy->posData = item;
-	}
+	if (posData.objectid() == dummy->playerId)
+		dummy->ApplyCorrection(posData);
 
 	return true;
 }

@@ -124,6 +124,11 @@ message GC_MOVE
 	repeated ObjectPosData moveData = 1;
 }
 
+message GC_MOVE_CORRECTION
+{
+	ObjectPosData posData = 1;
+}
+
 ///////////////////////////////////////////////////////
 //	<	Attack	>
 ///////////////////////////////////////////////////////

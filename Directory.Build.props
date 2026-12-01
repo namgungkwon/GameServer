@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Directory.Build.props  (put it in the repository root, next to GameServer.slnx)
+
+  The sources are UTF-8 *without* BOM and contain Korean comments.
+  Without /utf-8 the MSVC compiler reads them in the Windows ANSI code page (949 on Korean Windows).
+  A Korean comment whose last byte looks like a "lead byte" then swallows the line break, the NEXT line
+  becomes part of the comment, and macros / closing braces disappear (C4010, C2143, ... errors).
+  Whether it happens depends on the line endings of the checked-out files, so it only fails on some PCs.
+  /utf-8 makes the compiler read the sources (and write narrow string literals) as UTF-8 everywhere.
+-->
+<Project>
+  <ItemDefinitionGroup>
+    <ClCompile>
+      <AdditionalOptions>/utf-8 %(AdditionalOptions)</AdditionalOptions>
+    </ClCompile>
+  </ItemDefinitionGroup>
+</Project>

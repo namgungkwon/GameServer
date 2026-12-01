@@ -32,8 +32,9 @@ public:
 	virtual void SpawnPkt(const Protocol::ObjectData& Pkt) override;
 	UFUNCTION(BlueprintImplementableEvent)
 	void SpawnPktReceived();
-
 	virtual void RevivePktReceived(const Protocol::GC_REVIVE& pkt) override;
+	// 서버가 이동을 거부했을 때만 호출된다. 서버 위치로 이동한 뒤 그 위치를 바로 보고한다.
+	virtual void MoveCorrectionPkt(const Protocol::ObjectPosData& Pkt) override;
 	void RewardPktReceived(const Protocol::GC_REWARD& pkt);
 	void LevelUpPktReceived(const Protocol::ObjectData& pkt);
 	void ChatPktReceived(FString InSender, FString InMessage);
@@ -79,11 +80,6 @@ public:
 	FString Sender;
 	UPROPERTY(EditAnywhere, BlueprintReadWrite)
 	FString Message;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite)
-	float CorrectionStrength = 2.f;
-	UPROPERTY(EditAnywhere, BlueprintReadWrite)
-	float MaxCorrectionSpeed = 10.f;
 
 public:
 	/** MappingContext */

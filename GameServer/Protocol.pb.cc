@@ -484,6 +484,31 @@ struct GC_REVIVEDefaultTypeInternal {
 PROTOBUF_ATTRIBUTE_NO_DESTROY PROTOBUF_CONSTINIT
     PROTOBUF_ATTRIBUTE_INIT_PRIORITY1 GC_REVIVEDefaultTypeInternal _GC_REVIVE_default_instance_;
 
+inline constexpr GC_MOVE_CORRECTION::Impl_::Impl_(
+    ::_pbi::ConstantInitialized) noexcept
+      : _cached_size_{0},
+        posdata_{nullptr} {}
+
+template <typename>
+PROTOBUF_CONSTEXPR GC_MOVE_CORRECTION::GC_MOVE_CORRECTION(::_pbi::ConstantInitialized)
+#if defined(PROTOBUF_CUSTOM_VTABLE)
+    : ::google::protobuf::Message(GC_MOVE_CORRECTION_class_data_.base()),
+#else   // PROTOBUF_CUSTOM_VTABLE
+    : ::google::protobuf::Message(),
+#endif  // PROTOBUF_CUSTOM_VTABLE
+      _impl_(::_pbi::ConstantInitialized()) {
+}
+struct GC_MOVE_CORRECTIONDefaultTypeInternal {
+  PROTOBUF_CONSTEXPR GC_MOVE_CORRECTIONDefaultTypeInternal() : _instance(::_pbi::ConstantInitialized{}) {}
+  ~GC_MOVE_CORRECTIONDefaultTypeInternal() {}
+  union {
+    GC_MOVE_CORRECTION _instance;
+  };
+};
+
+PROTOBUF_ATTRIBUTE_NO_DESTROY PROTOBUF_CONSTINIT
+    PROTOBUF_ATTRIBUTE_INIT_PRIORITY1 GC_MOVE_CORRECTIONDefaultTypeInternal _GC_MOVE_CORRECTION_default_instance_;
+
 inline constexpr GC_MOVE::Impl_::Impl_(
     ::_pbi::ConstantInitialized) noexcept
       : _cached_size_{0},
@@ -779,6 +804,11 @@ const ::uint32_t
         PROTOBUF_FIELD_OFFSET(::Protocol::GC_MOVE, _impl_.movedata_),
         0,
         0x081, // bitmap
+        PROTOBUF_FIELD_OFFSET(::Protocol::GC_MOVE_CORRECTION, _impl_._has_bits_),
+        4, // hasbit index offset
+        PROTOBUF_FIELD_OFFSET(::Protocol::GC_MOVE_CORRECTION, _impl_.posdata_),
+        0,
+        0x081, // bitmap
         PROTOBUF_FIELD_OFFSET(::Protocol::CG_ATTACK, _impl_._has_bits_),
         7, // hasbit index offset
         PROTOBUF_FIELD_OFFSET(::Protocol::CG_ATTACK, _impl_.posdata_),
@@ -850,13 +880,14 @@ static const ::_pbi::MigrationSchema
         {86, sizeof(::Protocol::GC_REVIVE)},
         {93, sizeof(::Protocol::CG_MOVE)},
         {100, sizeof(::Protocol::GC_MOVE)},
-        {105, sizeof(::Protocol::CG_ATTACK)},
-        {116, sizeof(::Protocol::GC_ATTACK)},
-        {123, sizeof(::Protocol::GC_DAMAGE)},
-        {132, sizeof(::Protocol::GC_REWARD)},
-        {137, sizeof(::Protocol::GC_LEVELUP)},
-        {142, sizeof(::Protocol::CG_CHAT)},
-        {149, sizeof(::Protocol::GC_CHAT)},
+        {105, sizeof(::Protocol::GC_MOVE_CORRECTION)},
+        {110, sizeof(::Protocol::CG_ATTACK)},
+        {121, sizeof(::Protocol::GC_ATTACK)},
+        {128, sizeof(::Protocol::GC_DAMAGE)},
+        {137, sizeof(::Protocol::GC_REWARD)},
+        {142, sizeof(::Protocol::GC_LEVELUP)},
+        {147, sizeof(::Protocol::CG_CHAT)},
+        {154, sizeof(::Protocol::GC_CHAT)},
 };
 static const ::_pb::Message* PROTOBUF_NONNULL const file_default_instances[] = {
     &::Protocol::_CL_CREATE_ACCOUNT_default_instance_._instance,
@@ -876,6 +907,7 @@ static const ::_pb::Message* PROTOBUF_NONNULL const file_default_instances[] = {
     &::Protocol::_GC_REVIVE_default_instance_._instance,
     &::Protocol::_CG_MOVE_default_instance_._instance,
     &::Protocol::_GC_MOVE_default_instance_._instance,
+    &::Protocol::_GC_MOVE_CORRECTION_default_instance_._instance,
     &::Protocol::_CG_ATTACK_default_instance_._instance,
     &::Protocol::_GC_ATTACK_default_instance_._instance,
     &::Protocol::_GC_DAMAGE_default_instance_._instance,
@@ -912,18 +944,20 @@ const char descriptor_table_protodef_Protocol_2eproto[] ABSL_ATTRIBUTE_SECTION_V
     "\001(\0132\030.Protocol.ObjectStatData\"I\n\007CG_MOVE"
     "\022\022\n\nclientTick\030\001 \001(\004\022*\n\010moveData\030\002 \001(\0132\030"
     ".Protocol.ObjectMoveData\"4\n\007GC_MOVE\022)\n\010m"
-    "oveData\030\001 \003(\0132\027.Protocol.ObjectPosData\"k"
-    "\n\tCG_ATTACK\022(\n\007posData\030\001 \001(\0132\027.Protocol."
-    "ObjectPosData\022\017\n\007targets\030\002 \003(\004\022\017\n\007skillI"
-    "d\030\003 \001(\r\022\022\n\nclientTick\030\004 \001(\004\"F\n\tGC_ATTACK"
-    "\022(\n\007posData\030\001 \001(\0132\027.Protocol.ObjectPosDa"
-    "ta\022\017\n\007skillId\030\002 \001(\r\"=\n\tGC_DAMAGE\022\020\n\010obje"
-    "ctId\030\001 \001(\004\022\016\n\006damage\030\002 \001(\004\022\016\n\006isDead\030\003 \001"
-    "(\010\"\030\n\tGC_REWARD\022\013\n\003exp\030\001 \001(\004\"0\n\nGC_LEVEL"
-    "UP\022\"\n\004data\030\001 \001(\0132\024.Protocol.ObjectData\"9"
-    "\n\007CG_CHAT\022\014\n\004chat\030\001 \001(\t\022 \n\004type\030\002 \001(\0162\022."
-    "Protocol.ChatType\"%\n\007GC_CHAT\022\014\n\004name\030\001 \001"
-    "(\t\022\014\n\004chat\030\002 \001(\tb\006proto3"
+    "oveData\030\001 \003(\0132\027.Protocol.ObjectPosData\">"
+    "\n\022GC_MOVE_CORRECTION\022(\n\007posData\030\001 \001(\0132\027."
+    "Protocol.ObjectPosData\"k\n\tCG_ATTACK\022(\n\007p"
+    "osData\030\001 \001(\0132\027.Protocol.ObjectPosData\022\017\n"
+    "\007targets\030\002 \003(\004\022\017\n\007skillId\030\003 \001(\r\022\022\n\nclien"
+    "tTick\030\004 \001(\004\"F\n\tGC_ATTACK\022(\n\007posData\030\001 \001("
+    "\0132\027.Protocol.ObjectPosData\022\017\n\007skillId\030\002 "
+    "\001(\r\"=\n\tGC_DAMAGE\022\020\n\010objectId\030\001 \001(\004\022\016\n\006da"
+    "mage\030\002 \001(\004\022\016\n\006isDead\030\003 \001(\010\"\030\n\tGC_REWARD\022"
+    "\013\n\003exp\030\001 \001(\004\"0\n\nGC_LEVELUP\022\"\n\004data\030\001 \001(\013"
+    "2\024.Protocol.ObjectData\"9\n\007CG_CHAT\022\014\n\004cha"
+    "t\030\001 \001(\t\022 \n\004type\030\002 \001(\0162\022.Protocol.ChatTyp"
+    "e\"%\n\007GC_CHAT\022\014\n\004name\030\001 \001(\t\022\014\n\004chat\030\002 \001(\t"
+    "b\006proto3"
 };
 static const ::_pbi::DescriptorTable* PROTOBUF_NONNULL const
     descriptor_table_Protocol_2eproto_deps[2] = {
@@ -934,13 +968,13 @@ static ::absl::once_flag descriptor_table_Protocol_2eproto_once;
 PROTOBUF_CONSTINIT const ::_pbi::DescriptorTable descriptor_table_Protocol_2eproto = {
     false,
     false,
-    1504,
+    1568,
     descriptor_table_protodef_Protocol_2eproto,
     "Protocol.proto",
     &descriptor_table_Protocol_2eproto_once,
     descriptor_table_Protocol_2eproto_deps,
     2,
-    24,
+    25,
     schemas,
     file_default_instances,
     TableStruct_Protocol_2eproto::offsets,
@@ -5991,6 +6025,283 @@ void GC_MOVE::InternalSwap(GC_MOVE* PROTOBUF_RESTRICT PROTOBUF_NONNULL other) {
 }
 
 ::google::protobuf::Metadata GC_MOVE::GetMetadata() const {
+  return ::google::protobuf::Message::GetMetadataImpl(GetClassData()->full());
+}
+// ===================================================================
+
+class GC_MOVE_CORRECTION::_Internal {
+ public:
+  using HasBits =
+      decltype(::std::declval<GC_MOVE_CORRECTION>()._impl_._has_bits_);
+  static constexpr ::int32_t kHasBitsOffset =
+      8 * PROTOBUF_FIELD_OFFSET(GC_MOVE_CORRECTION, _impl_._has_bits_);
+};
+
+void GC_MOVE_CORRECTION::clear_posdata() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  if (_impl_.posdata_ != nullptr) _impl_.posdata_->Clear();
+  ClearHasBit(_impl_._has_bits_[0],
+                  0x00000001U);
+}
+GC_MOVE_CORRECTION::GC_MOVE_CORRECTION(::google::protobuf::Arena* PROTOBUF_NULLABLE arena)
+#if defined(PROTOBUF_CUSTOM_VTABLE)
+    : ::google::protobuf::Message(arena, GC_MOVE_CORRECTION_class_data_.base()) {
+#else   // PROTOBUF_CUSTOM_VTABLE
+    : ::google::protobuf::Message(arena) {
+#endif  // PROTOBUF_CUSTOM_VTABLE
+  SharedCtor(arena);
+  // @@protoc_insertion_point(arena_constructor:Protocol.GC_MOVE_CORRECTION)
+}
+PROTOBUF_NDEBUG_INLINE GC_MOVE_CORRECTION::Impl_::Impl_(
+    [[maybe_unused]] ::google::protobuf::internal::InternalVisibility visibility,
+    [[maybe_unused]] ::google::protobuf::Arena* PROTOBUF_NULLABLE arena, const Impl_& from,
+    [[maybe_unused]] const ::Protocol::GC_MOVE_CORRECTION& from_msg)
+      : _has_bits_{from._has_bits_},
+        _cached_size_{0} {}
+
+GC_MOVE_CORRECTION::GC_MOVE_CORRECTION(
+    ::google::protobuf::Arena* PROTOBUF_NULLABLE arena,
+    const GC_MOVE_CORRECTION& from)
+#if defined(PROTOBUF_CUSTOM_VTABLE)
+    : ::google::protobuf::Message(arena, GC_MOVE_CORRECTION_class_data_.base()) {
+#else   // PROTOBUF_CUSTOM_VTABLE
+    : ::google::protobuf::Message(arena) {
+#endif  // PROTOBUF_CUSTOM_VTABLE
+  GC_MOVE_CORRECTION* const _this = this;
+  (void)_this;
+  _internal_metadata_.MergeFrom<::google::protobuf::UnknownFieldSet>(
+      from._internal_metadata_);
+  new (&_impl_) Impl_(internal_visibility(), arena, from._impl_, from);
+  ::uint32_t cached_has_bits = _impl_._has_bits_[0];
+  _impl_.posdata_ = (CheckHasBit(cached_has_bits, 0x00000001U))
+                ? ::google::protobuf::Message::CopyConstruct(arena, *from._impl_.posdata_)
+                : nullptr;
+
+  // @@protoc_insertion_point(copy_constructor:Protocol.GC_MOVE_CORRECTION)
+}
+PROTOBUF_NDEBUG_INLINE GC_MOVE_CORRECTION::Impl_::Impl_(
+    [[maybe_unused]] ::google::protobuf::internal::InternalVisibility visibility,
+    [[maybe_unused]] ::google::protobuf::Arena* PROTOBUF_NULLABLE arena)
+      : _cached_size_{0} {}
+
+inline void GC_MOVE_CORRECTION::SharedCtor(::_pb::Arena* PROTOBUF_NULLABLE arena) {
+  new (&_impl_) Impl_(internal_visibility(), arena);
+  _impl_.posdata_ = {};
+}
+GC_MOVE_CORRECTION::~GC_MOVE_CORRECTION() {
+  // @@protoc_insertion_point(destructor:Protocol.GC_MOVE_CORRECTION)
+  SharedDtor(*this);
+}
+inline void GC_MOVE_CORRECTION::SharedDtor(MessageLite& self) {
+  GC_MOVE_CORRECTION& this_ = static_cast<GC_MOVE_CORRECTION&>(self);
+  if constexpr (::_pbi::DebugHardenCheckHasBitConsistency()) {
+    this_.CheckHasBitConsistency();
+  }
+  this_._internal_metadata_.Delete<::google::protobuf::UnknownFieldSet>();
+  ABSL_DCHECK(this_.GetArena() == nullptr);
+  delete this_._impl_.posdata_;
+  this_._impl_.~Impl_();
+}
+
+inline void* PROTOBUF_NONNULL GC_MOVE_CORRECTION::PlacementNew_(
+    const void* PROTOBUF_NONNULL, void* PROTOBUF_NONNULL mem,
+    ::google::protobuf::Arena* PROTOBUF_NULLABLE arena) {
+  return ::new (mem) GC_MOVE_CORRECTION(arena);
+}
+constexpr auto GC_MOVE_CORRECTION::InternalNewImpl_() {
+  return ::google::protobuf::internal::MessageCreator::ZeroInit(sizeof(GC_MOVE_CORRECTION),
+                                            alignof(GC_MOVE_CORRECTION));
+}
+constexpr auto GC_MOVE_CORRECTION::InternalGenerateClassData_() {
+  return ::google::protobuf::internal::ClassDataFull{
+      ::google::protobuf::internal::ClassData{
+          &_GC_MOVE_CORRECTION_default_instance_._instance,
+          &_table_.header,
+          nullptr,  // OnDemandRegisterArenaDtor
+          nullptr,  // IsInitialized
+          &GC_MOVE_CORRECTION::MergeImpl,
+          ::google::protobuf::Message::GetNewImpl<GC_MOVE_CORRECTION>(),
+#if defined(PROTOBUF_CUSTOM_VTABLE)
+          &GC_MOVE_CORRECTION::SharedDtor,
+          ::google::protobuf::Message::GetClearImpl<GC_MOVE_CORRECTION>(), &GC_MOVE_CORRECTION::ByteSizeLong,
+              &GC_MOVE_CORRECTION::_InternalSerialize,
+#endif  // PROTOBUF_CUSTOM_VTABLE
+          PROTOBUF_FIELD_OFFSET(GC_MOVE_CORRECTION, _impl_._cached_size_),
+          false,
+      },
+      &GC_MOVE_CORRECTION::kDescriptorMethods,
+      &descriptor_table_Protocol_2eproto,
+      nullptr,  // tracker
+  };
+}
+
+PROTOBUF_CONSTINIT PROTOBUF_ATTRIBUTE_INIT_PRIORITY1 const
+    ::google::protobuf::internal::ClassDataFull GC_MOVE_CORRECTION_class_data_ =
+        GC_MOVE_CORRECTION::InternalGenerateClassData_();
+
+PROTOBUF_ATTRIBUTE_WEAK const ::google::protobuf::internal::ClassData* PROTOBUF_NONNULL
+GC_MOVE_CORRECTION::GetClassData() const {
+  ::google::protobuf::internal::PrefetchToLocalCache(&GC_MOVE_CORRECTION_class_data_);
+  ::google::protobuf::internal::PrefetchToLocalCache(GC_MOVE_CORRECTION_class_data_.tc_table);
+  return GC_MOVE_CORRECTION_class_data_.base();
+}
+PROTOBUF_CONSTINIT PROTOBUF_ATTRIBUTE_INIT_PRIORITY1
+const ::_pbi::TcParseTable<0, 1, 1, 0, 2>
+GC_MOVE_CORRECTION::_table_ = {
+  {
+    PROTOBUF_FIELD_OFFSET(GC_MOVE_CORRECTION, _impl_._has_bits_),
+    0, // no _extensions_
+    1, 0,  // max_field_number, fast_idx_mask
+    offsetof(decltype(_table_), field_lookup_table),
+    4294967294,  // skipmap
+    offsetof(decltype(_table_), field_entries),
+    1,  // num_field_entries
+    1,  // num_aux_entries
+    offsetof(decltype(_table_), aux_entries),
+    GC_MOVE_CORRECTION_class_data_.base(),
+    nullptr,  // post_loop_handler
+    ::_pbi::TcParser::GenericFallback,  // fallback
+    #ifdef PROTOBUF_PREFETCH_PARSE_TABLE
+    ::_pbi::TcParser::GetTable<::Protocol::GC_MOVE_CORRECTION>(),  // to_prefetch
+    #endif  // PROTOBUF_PREFETCH_PARSE_TABLE
+  }, {{
+    // .Protocol.ObjectPosData posData = 1;
+    {::_pbi::TcParser::FastMtS1,
+     {10, 0, 0,
+      PROTOBUF_FIELD_OFFSET(GC_MOVE_CORRECTION, _impl_.posdata_)}},
+  }}, {{
+    65535, 65535
+  }}, {{
+    // .Protocol.ObjectPosData posData = 1;
+    {PROTOBUF_FIELD_OFFSET(GC_MOVE_CORRECTION, _impl_.posdata_), _Internal::kHasBitsOffset + 0, 0, (0 | ::_fl::kFcOptional | ::_fl::kMessage | ::_fl::kTvTable)},
+  }},
+  {{
+      {::_pbi::TcParser::GetTable<::Protocol::ObjectPosData>()},
+  }},
+  {{
+  }},
+};
+PROTOBUF_NOINLINE void GC_MOVE_CORRECTION::Clear() {
+// @@protoc_insertion_point(message_clear_start:Protocol.GC_MOVE_CORRECTION)
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  ::uint32_t cached_has_bits = 0;
+  // Prevent compiler warnings about cached_has_bits being unused
+  (void) cached_has_bits;
+
+  cached_has_bits = _impl_._has_bits_[0];
+  if (CheckHasBit(cached_has_bits, 0x00000001U)) {
+    ABSL_DCHECK(_impl_.posdata_ != nullptr);
+    _impl_.posdata_->Clear();
+  }
+  _impl_._has_bits_.Clear();
+  _internal_metadata_.Clear<::google::protobuf::UnknownFieldSet>();
+}
+
+#if defined(PROTOBUF_CUSTOM_VTABLE)
+::uint8_t* PROTOBUF_NONNULL GC_MOVE_CORRECTION::_InternalSerialize(
+    const ::google::protobuf::MessageLite& base, ::uint8_t* PROTOBUF_NONNULL target,
+    ::google::protobuf::io::EpsCopyOutputStream* PROTOBUF_NONNULL stream) {
+  const GC_MOVE_CORRECTION& this_ = static_cast<const GC_MOVE_CORRECTION&>(base);
+#else   // PROTOBUF_CUSTOM_VTABLE
+::uint8_t* PROTOBUF_NONNULL GC_MOVE_CORRECTION::_InternalSerialize(
+    ::uint8_t* PROTOBUF_NONNULL target,
+    ::google::protobuf::io::EpsCopyOutputStream* PROTOBUF_NONNULL stream) const {
+  const GC_MOVE_CORRECTION& this_ = *this;
+#endif  // PROTOBUF_CUSTOM_VTABLE
+  if constexpr (::_pbi::DebugHardenCheckHasBitConsistency()) {
+    this_.CheckHasBitConsistency();
+  }
+  // @@protoc_insertion_point(serialize_to_array_start:Protocol.GC_MOVE_CORRECTION)
+  ::uint32_t cached_has_bits = 0;
+  (void)cached_has_bits;
+
+  cached_has_bits = this_._impl_._has_bits_[0];
+  // .Protocol.ObjectPosData posData = 1;
+  if (CheckHasBit(cached_has_bits, 0x00000001U)) {
+    target = ::google::protobuf::internal::WireFormatLite::InternalWriteMessage(
+        1, *this_._impl_.posdata_, this_._impl_.posdata_->GetCachedSize(), target,
+        stream);
+  }
+
+  if (ABSL_PREDICT_FALSE(this_._internal_metadata_.have_unknown_fields())) {
+    target =
+        ::_pbi::WireFormat::InternalSerializeUnknownFieldsToArray(
+            this_._internal_metadata_.unknown_fields<::google::protobuf::UnknownFieldSet>(::google::protobuf::UnknownFieldSet::default_instance), target, stream);
+  }
+  // @@protoc_insertion_point(serialize_to_array_end:Protocol.GC_MOVE_CORRECTION)
+  return target;
+}
+
+#if defined(PROTOBUF_CUSTOM_VTABLE)
+::size_t GC_MOVE_CORRECTION::ByteSizeLong(const MessageLite& base) {
+  const GC_MOVE_CORRECTION& this_ = static_cast<const GC_MOVE_CORRECTION&>(base);
+#else   // PROTOBUF_CUSTOM_VTABLE
+::size_t GC_MOVE_CORRECTION::ByteSizeLong() const {
+  const GC_MOVE_CORRECTION& this_ = *this;
+#endif  // PROTOBUF_CUSTOM_VTABLE
+  // @@protoc_insertion_point(message_byte_size_start:Protocol.GC_MOVE_CORRECTION)
+  ::size_t total_size = 0;
+
+  ::uint32_t cached_has_bits = 0;
+  // Prevent compiler warnings about cached_has_bits being unused
+  (void)cached_has_bits;
+
+   {
+    // .Protocol.ObjectPosData posData = 1;
+    cached_has_bits = this_._impl_._has_bits_[0];
+    if (CheckHasBit(cached_has_bits, 0x00000001U)) {
+      total_size += 1 +
+                    ::google::protobuf::internal::WireFormatLite::MessageSize(*this_._impl_.posdata_);
+    }
+  }
+  return this_.MaybeComputeUnknownFieldsSize(total_size,
+                                             &this_._impl_._cached_size_);
+}
+
+void GC_MOVE_CORRECTION::MergeImpl(::google::protobuf::MessageLite& to_msg,
+                            const ::google::protobuf::MessageLite& from_msg) {
+   auto* const _this =
+      static_cast<GC_MOVE_CORRECTION*>(&to_msg);
+  auto& from = static_cast<const GC_MOVE_CORRECTION&>(from_msg);
+  if constexpr (::_pbi::DebugHardenCheckHasBitConsistency()) {
+    from.CheckHasBitConsistency();
+  }
+  ::google::protobuf::Arena* arena = _this->GetArena();
+  // @@protoc_insertion_point(class_specific_merge_from_start:Protocol.GC_MOVE_CORRECTION)
+  ABSL_DCHECK_NE(&from, _this);
+  ::uint32_t cached_has_bits = 0;
+  (void)cached_has_bits;
+
+  cached_has_bits = from._impl_._has_bits_[0];
+  if (CheckHasBit(cached_has_bits, 0x00000001U)) {
+    ABSL_DCHECK(from._impl_.posdata_ != nullptr);
+    if (_this->_impl_.posdata_ == nullptr) {
+      _this->_impl_.posdata_ = ::google::protobuf::Message::CopyConstruct(arena, *from._impl_.posdata_);
+    } else {
+      _this->_impl_.posdata_->MergeFrom(*from._impl_.posdata_);
+    }
+  }
+  _this->_impl_._has_bits_[0] |= cached_has_bits;
+  _this->_internal_metadata_.MergeFrom<::google::protobuf::UnknownFieldSet>(
+      from._internal_metadata_);
+}
+
+void GC_MOVE_CORRECTION::CopyFrom(const GC_MOVE_CORRECTION& from) {
+  // @@protoc_insertion_point(class_specific_copy_from_start:Protocol.GC_MOVE_CORRECTION)
+  if (&from == this) return;
+  Clear();
+  MergeFrom(from);
+}
+
+
+void GC_MOVE_CORRECTION::InternalSwap(GC_MOVE_CORRECTION* PROTOBUF_RESTRICT PROTOBUF_NONNULL other) {
+  using ::std::swap;
+  _internal_metadata_.InternalSwap(&other->_internal_metadata_);
+  swap(_impl_._has_bits_[0], other->_impl_._has_bits_[0]);
+  swap(_impl_.posdata_, other->_impl_.posdata_);
+}
+
+::google::protobuf::Metadata GC_MOVE_CORRECTION::GetMetadata() const {
   return ::google::protobuf::Message::GetMetadataImpl(GetClassData()->full());
 }
 // ===================================================================

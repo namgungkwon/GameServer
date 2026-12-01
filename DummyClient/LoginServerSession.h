@@ -3,6 +3,8 @@
 class LoginServerSession : public PacketSession
 {
 public:
+	virtual void OnDisconnected() override;
+public:
 	void Init(DummyClientRef owner) { _owner = owner; }
 
 public:

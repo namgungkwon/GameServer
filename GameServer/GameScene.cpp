@@ -25,8 +25,14 @@ void GameScene::Update()
 
 	const uint64 expectedTickCount = _lastUpdateTick + updateTickMs;
 	uint64 deltaTime = (now - _lastUpdateTick);
+	if (deltaTime < updateTickMs)
+		deltaTime = updateTickMs;
 	if (deltaTime > Config::World::WORLD_UPDATE_TICK_MAX)
 		deltaTime = Config::World::WORLD_UPDATE_TICK_MAX;
+
+	_lastUpdateTick = expectedTickCount;
+	const uint64 nextDelay = (expectedTickCount > now) ? expectedTickCount - now : 0;
+	DoTimer(nextDelay, &GameScene::Update);
 
 	if (GServerStats)
 	{	
@@ -46,9 +52,7 @@ void GameScene::Update()
 		GServerStats->game.tickCount.fetch_add(1);
 	}
 
-	_lastUpdateTick = expectedTickCount;
-	const uint64 nextDelay = (expectedTickCount > now) ? expectedTickCount - now : 0;
-	DoTimer(nextDelay, &GameScene::Update);
+
 	
 	{
 		Profile profile(L"ZoneUpdate");

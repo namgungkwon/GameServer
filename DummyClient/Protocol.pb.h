@@ -131,6 +131,10 @@ class GC_MOVE;
 struct GC_MOVEDefaultTypeInternal;
 extern GC_MOVEDefaultTypeInternal _GC_MOVE_default_instance_;
 extern const ::google::protobuf::internal::ClassDataFull GC_MOVE_class_data_;
+class GC_MOVE_CORRECTION;
+struct GC_MOVE_CORRECTIONDefaultTypeInternal;
+extern GC_MOVE_CORRECTIONDefaultTypeInternal _GC_MOVE_CORRECTION_default_instance_;
+extern const ::google::protobuf::internal::ClassDataFull GC_MOVE_CORRECTION_class_data_;
 class GC_REVIVE;
 struct GC_REVIVEDefaultTypeInternal;
 extern GC_REVIVEDefaultTypeInternal _GC_REVIVE_default_instance_;
@@ -616,7 +620,7 @@ class GC_REWARD final : public ::google::protobuf::Message
     return *reinterpret_cast<const GC_REWARD*>(
         &_GC_REWARD_default_instance_);
   }
-  static constexpr int kIndexInFileMessages = 20;
+  static constexpr int kIndexInFileMessages = 21;
   friend void swap(GC_REWARD& a, GC_REWARD& b) { a.Swap(&b); }
   inline void Swap(GC_REWARD* PROTOBUF_NONNULL other) {
     if (other == this) return;
@@ -1005,7 +1009,7 @@ class GC_DAMAGE final : public ::google::protobuf::Message
     return *reinterpret_cast<const GC_DAMAGE*>(
         &_GC_DAMAGE_default_instance_);
   }
-  static constexpr int kIndexInFileMessages = 19;
+  static constexpr int kIndexInFileMessages = 20;
   friend void swap(GC_DAMAGE& a, GC_DAMAGE& b) { a.Swap(&b); }
   inline void Swap(GC_DAMAGE* PROTOBUF_NONNULL other) {
     if (other == this) return;
@@ -1219,7 +1223,7 @@ class GC_CHAT final : public ::google::protobuf::Message
     return *reinterpret_cast<const GC_CHAT*>(
         &_GC_CHAT_default_instance_);
   }
-  static constexpr int kIndexInFileMessages = 23;
+  static constexpr int kIndexInFileMessages = 24;
   friend void swap(GC_CHAT& a, GC_CHAT& b) { a.Swap(&b); }
   inline void Swap(GC_CHAT* PROTOBUF_NONNULL other) {
     if (other == this) return;
@@ -2644,7 +2648,7 @@ class CG_CHAT final : public ::google::protobuf::Message
     return *reinterpret_cast<const CG_CHAT*>(
         &_CG_CHAT_default_instance_);
   }
-  static constexpr int kIndexInFileMessages = 22;
+  static constexpr int kIndexInFileMessages = 23;
   friend void swap(CG_CHAT& a, CG_CHAT& b) { a.Swap(&b); }
   inline void Swap(CG_CHAT* PROTOBUF_NONNULL other) {
     if (other == this) return;
@@ -3621,6 +3625,201 @@ class GC_REVIVE final : public ::google::protobuf::Message
 extern const ::google::protobuf::internal::ClassDataFull GC_REVIVE_class_data_;
 // -------------------------------------------------------------------
 
+class GC_MOVE_CORRECTION final : public ::google::protobuf::Message
+/* @@protoc_insertion_point(class_definition:Protocol.GC_MOVE_CORRECTION) */ {
+ public:
+  inline GC_MOVE_CORRECTION() : GC_MOVE_CORRECTION(nullptr) {}
+  ~GC_MOVE_CORRECTION() PROTOBUF_FINAL;
+
+#if defined(PROTOBUF_CUSTOM_VTABLE)
+  void operator delete(GC_MOVE_CORRECTION* PROTOBUF_NONNULL msg, ::std::destroying_delete_t) {
+    SharedDtor(*msg);
+    ::google::protobuf::internal::SizedDelete(msg, sizeof(GC_MOVE_CORRECTION));
+  }
+#endif
+
+  template <typename = void>
+  explicit PROTOBUF_CONSTEXPR GC_MOVE_CORRECTION(::google::protobuf::internal::ConstantInitialized);
+
+  inline GC_MOVE_CORRECTION(const GC_MOVE_CORRECTION& from) : GC_MOVE_CORRECTION(nullptr, from) {}
+  inline GC_MOVE_CORRECTION(GC_MOVE_CORRECTION&& from) noexcept
+      : GC_MOVE_CORRECTION(nullptr, ::std::move(from)) {}
+  inline GC_MOVE_CORRECTION& operator=(const GC_MOVE_CORRECTION& from) {
+    CopyFrom(from);
+    return *this;
+  }
+  inline GC_MOVE_CORRECTION& operator=(GC_MOVE_CORRECTION&& from) noexcept {
+    if (this == &from) return *this;
+    if (::google::protobuf::internal::CanMoveWithInternalSwap(GetArena(), from.GetArena())) {
+      InternalSwap(&from);
+    } else {
+      CopyFrom(from);
+    }
+    return *this;
+  }
+
+  inline const ::google::protobuf::UnknownFieldSet& unknown_fields() const
+      ABSL_ATTRIBUTE_LIFETIME_BOUND {
+    return _internal_metadata_.unknown_fields<::google::protobuf::UnknownFieldSet>(::google::protobuf::UnknownFieldSet::default_instance);
+  }
+  inline ::google::protobuf::UnknownFieldSet* PROTOBUF_NONNULL mutable_unknown_fields()
+      ABSL_ATTRIBUTE_LIFETIME_BOUND {
+    return _internal_metadata_.mutable_unknown_fields<::google::protobuf::UnknownFieldSet>();
+  }
+
+  static const ::google::protobuf::Descriptor* PROTOBUF_NONNULL descriptor() {
+    return GetDescriptor();
+  }
+  static const ::google::protobuf::Descriptor* PROTOBUF_NONNULL GetDescriptor() {
+    return default_instance().GetMetadata().descriptor;
+  }
+  static const ::google::protobuf::Reflection* PROTOBUF_NONNULL GetReflection() {
+    return default_instance().GetMetadata().reflection;
+  }
+  static const GC_MOVE_CORRECTION& default_instance() {
+    return *reinterpret_cast<const GC_MOVE_CORRECTION*>(
+        &_GC_MOVE_CORRECTION_default_instance_);
+  }
+  static constexpr int kIndexInFileMessages = 17;
+  friend void swap(GC_MOVE_CORRECTION& a, GC_MOVE_CORRECTION& b) { a.Swap(&b); }
+  inline void Swap(GC_MOVE_CORRECTION* PROTOBUF_NONNULL other) {
+    if (other == this) return;
+    if (::google::protobuf::internal::CanUseInternalSwap(GetArena(), other->GetArena())) {
+      InternalSwap(other);
+    } else {
+      ::google::protobuf::internal::GenericSwap(this, other);
+    }
+  }
+  void UnsafeArenaSwap(GC_MOVE_CORRECTION* PROTOBUF_NONNULL other) {
+    if (other == this) return;
+    ABSL_DCHECK(GetArena() == other->GetArena());
+    InternalSwap(other);
+  }
+
+  // implements Message ----------------------------------------------
+
+  GC_MOVE_CORRECTION* PROTOBUF_NONNULL New(::google::protobuf::Arena* PROTOBUF_NULLABLE arena = nullptr) const {
+    return ::google::protobuf::Message::DefaultConstruct<GC_MOVE_CORRECTION>(arena);
+  }
+  using ::google::protobuf::Message::CopyFrom;
+  void CopyFrom(const GC_MOVE_CORRECTION& from);
+  using ::google::protobuf::Message::MergeFrom;
+  void MergeFrom(const GC_MOVE_CORRECTION& from) { GC_MOVE_CORRECTION::MergeImpl(*this, from); }
+
+  private:
+  static void MergeImpl(::google::protobuf::MessageLite& to_msg,
+                        const ::google::protobuf::MessageLite& from_msg);
+
+  public:
+  bool IsInitialized() const {
+    return true;
+  }
+  ABSL_ATTRIBUTE_REINITIALIZES void Clear() PROTOBUF_FINAL;
+  #if defined(PROTOBUF_CUSTOM_VTABLE)
+  private:
+  static ::size_t ByteSizeLong(const ::google::protobuf::MessageLite& msg);
+  static ::uint8_t* PROTOBUF_NONNULL _InternalSerialize(
+      const ::google::protobuf::MessageLite& msg, ::uint8_t* PROTOBUF_NONNULL target,
+      ::google::protobuf::io::EpsCopyOutputStream* PROTOBUF_NONNULL stream);
+
+  public:
+  ::size_t ByteSizeLong() const { return ByteSizeLong(*this); }
+  ::uint8_t* PROTOBUF_NONNULL _InternalSerialize(
+      ::uint8_t* PROTOBUF_NONNULL target,
+      ::google::protobuf::io::EpsCopyOutputStream* PROTOBUF_NONNULL stream) const {
+    return _InternalSerialize(*this, target, stream);
+  }
+  #else   // PROTOBUF_CUSTOM_VTABLE
+  ::size_t ByteSizeLong() const final;
+  ::uint8_t* PROTOBUF_NONNULL _InternalSerialize(
+      ::uint8_t* PROTOBUF_NONNULL target,
+      ::google::protobuf::io::EpsCopyOutputStream* PROTOBUF_NONNULL stream) const final;
+  #endif  // PROTOBUF_CUSTOM_VTABLE
+  int GetCachedSize() const { return _impl_._cached_size_.Get(); }
+
+  private:
+  void SharedCtor(::google::protobuf::Arena* PROTOBUF_NULLABLE arena);
+  static void SharedDtor(MessageLite& self);
+  void InternalSwap(GC_MOVE_CORRECTION* PROTOBUF_NONNULL other);
+ private:
+  template <typename T>
+  friend ::absl::string_view(::google::protobuf::internal::GetAnyMessageName)();
+  static ::absl::string_view FullMessageName() { return "Protocol.GC_MOVE_CORRECTION"; }
+
+  explicit GC_MOVE_CORRECTION(::google::protobuf::Arena* PROTOBUF_NULLABLE arena);
+  GC_MOVE_CORRECTION(::google::protobuf::Arena* PROTOBUF_NULLABLE arena, const GC_MOVE_CORRECTION& from);
+  GC_MOVE_CORRECTION(
+      ::google::protobuf::Arena* PROTOBUF_NULLABLE arena, GC_MOVE_CORRECTION&& from) noexcept
+      : GC_MOVE_CORRECTION(arena) {
+    *this = ::std::move(from);
+  }
+  const ::google::protobuf::internal::ClassData* PROTOBUF_NONNULL GetClassData() const PROTOBUF_FINAL;
+  static void* PROTOBUF_NONNULL PlacementNew_(
+      const void* PROTOBUF_NONNULL, void* PROTOBUF_NONNULL mem,
+      ::google::protobuf::Arena* PROTOBUF_NULLABLE arena);
+  static constexpr auto InternalNewImpl_();
+
+ public:
+  static constexpr auto InternalGenerateClassData_();
+
+  ::google::protobuf::Metadata GetMetadata() const;
+  // nested types ----------------------------------------------------
+
+  // accessors -------------------------------------------------------
+  enum : int {
+    kPosDataFieldNumber = 1,
+  };
+  // .Protocol.ObjectPosData posData = 1;
+  bool has_posdata() const;
+  void clear_posdata() ;
+  const ::Protocol::ObjectPosData& posdata() const;
+  [[nodiscard]] ::Protocol::ObjectPosData* PROTOBUF_NULLABLE release_posdata();
+  ::Protocol::ObjectPosData* PROTOBUF_NONNULL mutable_posdata();
+  void set_allocated_posdata(::Protocol::ObjectPosData* PROTOBUF_NULLABLE value);
+  void unsafe_arena_set_allocated_posdata(::Protocol::ObjectPosData* PROTOBUF_NULLABLE value);
+  ::Protocol::ObjectPosData* PROTOBUF_NULLABLE unsafe_arena_release_posdata();
+
+  private:
+  const ::Protocol::ObjectPosData& _internal_posdata() const;
+  ::Protocol::ObjectPosData* PROTOBUF_NONNULL _internal_mutable_posdata();
+
+  public:
+  // @@protoc_insertion_point(class_scope:Protocol.GC_MOVE_CORRECTION)
+ private:
+  class _Internal;
+  friend class ::google::protobuf::internal::TcParser;
+  static const ::google::protobuf::internal::TcParseTable<0, 1,
+                                   1, 0,
+                                   2>
+      _table_;
+
+  friend class ::google::protobuf::MessageLite;
+  friend class ::google::protobuf::Arena;
+  template <typename T>
+  friend class ::google::protobuf::Arena::InternalHelper;
+  using InternalArenaConstructable_ = void;
+  using DestructorSkippable_ = void;
+  struct Impl_ {
+    inline explicit constexpr Impl_(::google::protobuf::internal::ConstantInitialized) noexcept;
+    inline explicit Impl_(
+        ::google::protobuf::internal::InternalVisibility visibility,
+        ::google::protobuf::Arena* PROTOBUF_NULLABLE arena);
+    inline explicit Impl_(
+        ::google::protobuf::internal::InternalVisibility visibility,
+        ::google::protobuf::Arena* PROTOBUF_NULLABLE arena, const Impl_& from,
+        const GC_MOVE_CORRECTION& from_msg);
+    ::google::protobuf::internal::HasBits<1> _has_bits_;
+    ::google::protobuf::internal::CachedSize _cached_size_;
+    ::Protocol::ObjectPosData* PROTOBUF_NULLABLE posdata_;
+    PROTOBUF_TSAN_DECLARE_MEMBER
+  };
+  union { Impl_ _impl_; };
+  friend struct ::TableStruct_Protocol_2eproto;
+};
+
+extern const ::google::protobuf::internal::ClassDataFull GC_MOVE_CORRECTION_class_data_;
+// -------------------------------------------------------------------
+
 class GC_MOVE final : public ::google::protobuf::Message
 /* @@protoc_insertion_point(class_definition:Protocol.GC_MOVE) */ {
  public:
@@ -3873,7 +4072,7 @@ class GC_ATTACK final : public ::google::protobuf::Message
     return *reinterpret_cast<const GC_ATTACK*>(
         &_GC_ATTACK_default_instance_);
   }
-  static constexpr int kIndexInFileMessages = 18;
+  static constexpr int kIndexInFileMessages = 19;
   friend void swap(GC_ATTACK& a, GC_ATTACK& b) { a.Swap(&b); }
   inline void Swap(GC_ATTACK* PROTOBUF_NONNULL other) {
     if (other == this) return;
@@ -4287,7 +4486,7 @@ class CG_ATTACK final : public ::google::protobuf::Message
     return *reinterpret_cast<const CG_ATTACK*>(
         &_CG_ATTACK_default_instance_);
   }
-  static constexpr int kIndexInFileMessages = 17;
+  static constexpr int kIndexInFileMessages = 18;
   friend void swap(CG_ATTACK& a, CG_ATTACK& b) { a.Swap(&b); }
   inline void Swap(CG_ATTACK* PROTOBUF_NONNULL other) {
     if (other == this) return;
@@ -4724,7 +4923,7 @@ class GC_LEVELUP final : public ::google::protobuf::Message
     return *reinterpret_cast<const GC_LEVELUP*>(
         &_GC_LEVELUP_default_instance_);
   }
-  static constexpr int kIndexInFileMessages = 21;
+  static constexpr int kIndexInFileMessages = 22;
   friend void swap(GC_LEVELUP& a, GC_LEVELUP& b) { a.Swap(&b); }
   inline void Swap(GC_LEVELUP* PROTOBUF_NONNULL other) {
     if (other == this) return;
@@ -6500,6 +6699,103 @@ inline ::google::protobuf::RepeatedPtrField<::Protocol::ObjectPosData>* PROTOBUF
 GC_MOVE::_internal_mutable_movedata() {
   ::google::protobuf::internal::TSanRead(&_impl_);
   return &_impl_.movedata_;
+}
+
+// -------------------------------------------------------------------
+
+// GC_MOVE_CORRECTION
+
+// .Protocol.ObjectPosData posData = 1;
+inline bool GC_MOVE_CORRECTION::has_posdata() const {
+  bool value = CheckHasBit(_impl_._has_bits_[0], 0x00000001U);
+  PROTOBUF_ASSUME(!value || _impl_.posdata_ != nullptr);
+  return value;
+}
+inline const ::Protocol::ObjectPosData& GC_MOVE_CORRECTION::_internal_posdata() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  const ::Protocol::ObjectPosData* p = _impl_.posdata_;
+  return p != nullptr ? *p : reinterpret_cast<const ::Protocol::ObjectPosData&>(::Protocol::_ObjectPosData_default_instance_);
+}
+inline const ::Protocol::ObjectPosData& GC_MOVE_CORRECTION::posdata() const ABSL_ATTRIBUTE_LIFETIME_BOUND {
+  // @@protoc_insertion_point(field_get:Protocol.GC_MOVE_CORRECTION.posData)
+  return _internal_posdata();
+}
+inline void GC_MOVE_CORRECTION::unsafe_arena_set_allocated_posdata(
+    ::Protocol::ObjectPosData* PROTOBUF_NULLABLE value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  if (GetArena() == nullptr) {
+    delete reinterpret_cast<::google::protobuf::MessageLite*>(_impl_.posdata_);
+  }
+  _impl_.posdata_ = reinterpret_cast<::Protocol::ObjectPosData*>(value);
+  if (value != nullptr) {
+    SetHasBit(_impl_._has_bits_[0], 0x00000001U);
+  } else {
+    ClearHasBit(_impl_._has_bits_[0], 0x00000001U);
+  }
+  // @@protoc_insertion_point(field_unsafe_arena_set_allocated:Protocol.GC_MOVE_CORRECTION.posData)
+}
+inline ::Protocol::ObjectPosData* PROTOBUF_NULLABLE GC_MOVE_CORRECTION::release_posdata() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+
+  ClearHasBit(_impl_._has_bits_[0], 0x00000001U);
+  ::Protocol::ObjectPosData* released = _impl_.posdata_;
+  _impl_.posdata_ = nullptr;
+  if (::google::protobuf::internal::DebugHardenForceCopyInRelease()) {
+    auto* old = reinterpret_cast<::google::protobuf::MessageLite*>(released);
+    released = ::google::protobuf::internal::DuplicateIfNonNull(released);
+    if (GetArena() == nullptr) {
+      delete old;
+    }
+  } else {
+    if (GetArena() != nullptr) {
+      released = ::google::protobuf::internal::DuplicateIfNonNull(released);
+    }
+  }
+  return released;
+}
+inline ::Protocol::ObjectPosData* PROTOBUF_NULLABLE GC_MOVE_CORRECTION::unsafe_arena_release_posdata() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  // @@protoc_insertion_point(field_release:Protocol.GC_MOVE_CORRECTION.posData)
+
+  ClearHasBit(_impl_._has_bits_[0], 0x00000001U);
+  ::Protocol::ObjectPosData* temp = _impl_.posdata_;
+  _impl_.posdata_ = nullptr;
+  return temp;
+}
+inline ::Protocol::ObjectPosData* PROTOBUF_NONNULL GC_MOVE_CORRECTION::_internal_mutable_posdata() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  if (_impl_.posdata_ == nullptr) {
+    auto* p = ::google::protobuf::Message::DefaultConstruct<::Protocol::ObjectPosData>(GetArena());
+    _impl_.posdata_ = reinterpret_cast<::Protocol::ObjectPosData*>(p);
+  }
+  return _impl_.posdata_;
+}
+inline ::Protocol::ObjectPosData* PROTOBUF_NONNULL GC_MOVE_CORRECTION::mutable_posdata()
+    ABSL_ATTRIBUTE_LIFETIME_BOUND {
+  SetHasBit(_impl_._has_bits_[0], 0x00000001U);
+  ::Protocol::ObjectPosData* _msg = _internal_mutable_posdata();
+  // @@protoc_insertion_point(field_mutable:Protocol.GC_MOVE_CORRECTION.posData)
+  return _msg;
+}
+inline void GC_MOVE_CORRECTION::set_allocated_posdata(::Protocol::ObjectPosData* PROTOBUF_NULLABLE value) {
+  ::google::protobuf::Arena* message_arena = GetArena();
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  if (message_arena == nullptr) {
+    delete reinterpret_cast<::google::protobuf::MessageLite*>(_impl_.posdata_);
+  }
+
+  if (value != nullptr) {
+    ::google::protobuf::Arena* submessage_arena = reinterpret_cast<::google::protobuf::Message*>(value)->GetArena();
+    if (message_arena != submessage_arena) {
+      value = ::google::protobuf::internal::GetOwnedMessage(message_arena, value, submessage_arena);
+    }
+    SetHasBit(_impl_._has_bits_[0], 0x00000001U);
+  } else {
+    ClearHasBit(_impl_._has_bits_[0], 0x00000001U);
+  }
+
+  _impl_.posdata_ = reinterpret_cast<::Protocol::ObjectPosData*>(value);
+  // @@protoc_insertion_point(field_set_allocated:Protocol.GC_MOVE_CORRECTION.posData)
 }
 
 // -------------------------------------------------------------------

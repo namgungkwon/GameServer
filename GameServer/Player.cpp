@@ -40,7 +40,7 @@ bool Player::Init(const PlayerSummaryData& summary, const PlayerLoadData& load)
 
 	// Component
 	MovementComponent* mc = AddComponent<MovementComponent>(shared_from_this());
-	mc->PushPendingJob(MoveJob{ GetLocation(), Vector3(), GetYaw() });
+	mc->ResetBase(GetLocation(), GetYaw());
 
 	StatComponent* sc = AddComponent<StatComponent>(shared_from_this());
 	sc->SetCurrentHP(load.hp);
@@ -62,7 +62,7 @@ void Player::Respawn(const Vector3& respawnLocation)
 	sc->SetCurrentMP(sc->GetMaxMP());
 
 	MovementComponent* mc = AddComponent<MovementComponent>(shared_from_this());
-	mc->PushPendingJob(MoveJob{ respawnLocation, Vector3(), GetYaw() });
+	mc->ResetBase(GetLocation(), GetYaw());
 }
 
 void Player::GainExp(uint64 exp)

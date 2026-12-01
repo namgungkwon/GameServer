@@ -11,7 +11,7 @@
 #pragma optimize("", off)
 GameSession::~GameSession()
 {
-	LOG_INFO(L"Delete Session");
+	//LOG_INFO(L"Delete Session");
 }
 #pragma optimize("", on)
 
